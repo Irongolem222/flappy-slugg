@@ -4,6 +4,7 @@ body {
 }
 
 #board {
-    background-color: skyblue;
+   /* background-color: skyblue;*/
+   background-image: url("./bg.png")
     
 }
