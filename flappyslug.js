@@ -104,14 +104,14 @@ function update() {
         }
     }
     //pillers gather and make mess
-    while (pipeArray.length > 0 && pillerArray[0].x < -pillerWidth ) {
+    while (pillerArray.length > 0 && pillerArray[0].x < -pillerWidth ) {
         pillerArray.shift(); //removesss wastes pillers so htey dont gather and make a mess
 
     }
 
 
     //score
-    context.fillstyle = "white";
+    context.fillStyle = "white";
     context.font = "45px sans-serif";
     context.fillText(score, 5, 45);
 
@@ -154,7 +154,7 @@ function placePiller() {
 }
 
 function movebird(e) {
-    if (e.code == "Space" || e.code == "ArrowUp" || e.code == "keyW") {
+    if (e.code == "Space" || e.code == "ArrowUp" || e.code == "KeyW") {
         //jump
         velocityY = -6;
 
