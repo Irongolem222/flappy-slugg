@@ -34,7 +34,8 @@ let bottomPiller;
 
 //phhysiczz
 let velocityX = -2; //pipe moving leftttt <-
-
+let velocityY = 0; //bird jump speeed
+let gravity = 0.4;
 window.onload = function() {
     board =document.getElementById("board");
     board.height = boardHeight;
@@ -61,6 +62,7 @@ window.onload = function() {
 
     requestAnimationFrame(update);
     setInterval(placePiller, 1500); // approx 1.5 s
+    document.addEventListener("keydown", movebird);
 
 }
 
@@ -69,6 +71,8 @@ function update() {
     context.clearRect(0, 0, board.width, board.height);
 
     //bird
+    velocityY += gravity;
+    bird.y += velocityY;
     context.drawImage(birdImg, bird.x, bird.y, bird.width, bird.height);
 
     //pillers
@@ -82,6 +86,7 @@ function update() {
 function placePiller() {
      //shii so much mathhh
     let randomPillerY = pillerY - pillerHeight/4 - Math.random()*(pillerHeight/2);
+    let openingSpace = board.height/4;
  
 
      
@@ -95,4 +100,22 @@ function placePiller() {
     }
 
     pillerArray.push(topPiller);
+
+    let bottomPiller = {
+        img : bottomPillerImg,
+        x: pillerX,
+        y: randomPillerY + pillerHeight + openingSpace,
+        width : pillerWidth,
+        height : pillerHeight,
+        passed : false
+
+    }
+    pillerArray.push(bottomPiller);
 }
+
+function movebird(e) {
+    if (e.code == "Space" || e.code == "ArrowUp" || e.code == "keyW") {
+        //jump
+        velocityY = -6;
+    }
+} 
