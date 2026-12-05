@@ -36,6 +36,10 @@ let bottomPiller;
 let velocityX = -2; //pipe moving leftttt <-
 let velocityY = 0; //bird jump speeed
 let gravity = 0.4;
+
+let gameOver = false;
+let score = 0;
+
 window.onload = function() {
     board =document.getElementById("board");
     board.height = boardHeight;
@@ -53,6 +57,7 @@ window.onload = function() {
     birdImg.src = ("./flappyyy shi ref gng.png");
     birdImg.onload = function() {
         context.drawImage(birdImg, bird.x, bird.y, bird.width, bird.height);
+        
     }
 
     topPillerImg = new Image();
@@ -68,22 +73,57 @@ window.onload = function() {
 
 function update() {
     requestAnimationFrame(update);
+    if (gameOver){
+        return;
+    }
     context.clearRect(0, 0, board.width, board.height);
 
     //bird
     velocityY += gravity;
-    bird.y += velocityY;
+    //bird.y += velocityY;
+    bird.y = Math.max(bird.y + velocityY, 0); //why u going up??? stay downnn kiddoo!
     context.drawImage(birdImg, bird.x, bird.y, bird.width, bird.height);
+
+    if (bird.y > board.height) {
+        gameOver = true;
+    }
 
     //pillers
     for (let i = 0; i < pillerArray.length; i++) {
         let piller = pillerArray[i];
         piller.x += velocityX;
         context.drawImage(piller.img, piller.x, piller.y, piller.width, piller.height);
+
+        if (!piller.passed && bird.x > piller.x + piller.width) {
+            score += 0.5; // god there are 2 pillerrss soo half the score
+            piller.passed = true;
+        }
+
+        if (detectCollision(bird, piller)) {
+            gameOver = true;
+        }
+    }
+    //pillers gather and make mess
+    while (pipeArray.length > 0 && pillerArray[0].x < -pillerWidth ) {
+        pillerArray.shift(); //removesss wastes pillers so htey dont gather and make a mess
+
+    }
+
+
+    //score
+    context.fillstyle = "white";
+    context.font = "45px sans-serif";
+    context.fillText(score, 5, 45);
+
+    if (gameOver) {
+        context.fillText("Game Over", 5, 90);
     }
 }
 
 function placePiller() {
+    if( gameOver){
+        return;
+    }
      //shii so much mathhh
     let randomPillerY = pillerY - pillerHeight/4 - Math.random()*(pillerHeight/2);
     let openingSpace = board.height/4;
@@ -117,5 +157,20 @@ function movebird(e) {
     if (e.code == "Space" || e.code == "ArrowUp" || e.code == "keyW") {
         //jump
         velocityY = -6;
+
+        //reset the gamee
+        if (gameOver) {
+            bird.y = birdy;
+            pillerArray = [];
+            score = 0;
+            gameOver = false;
+        }
     }
 } 
+
+function detectCollision(a, b){
+    return a.x < b.x + b.width &&
+           a.x + a.width > b.x &&
+           a.y < b.y + b.height &&
+           a.y + a.height > b.y; 
+}
