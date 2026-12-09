@@ -1,10 +1,25 @@
 body {
     font-family:'Courier New', Courier, monospace;
-    text-align:center
+    text-align:center;
+    background-color: #0b2e29;
+    color:rgb(141, 182, 211)
 }
 
 #board {
    /* background-color: skyblue;*/
    background-image: url("./final bg.png");
     
+}
+h1 {
+    font-size:110px;
+    margin: 20px 0 5px;
+}
+
+p{
+    font-size: 16px;
+    margin: 0 0 20px;
+}
+h1 img {
+    height: 220px;
+    image-rendering: pixelated;
 }
