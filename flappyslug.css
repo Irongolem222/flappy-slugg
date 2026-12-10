@@ -7,7 +7,7 @@ body {
 
 #board {
    /* background-color: skyblue;*/
-   background-image: url("./final bg.png");
+   background-image: url("./bg gg.png");
     
 }
 h1 {
@@ -22,4 +22,17 @@ p{
 h1 img {
     height: 220px;
     image-rendering: pixelated;
+}
+
+#game-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+#retry {
+    display: none;
+    position:absolute;
+    left: 50%;
+    top: 65%;
+    transform: translate(-50%, -50%);
 }

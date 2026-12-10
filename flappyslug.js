@@ -1,8 +1,8 @@
 
 //board
 let board;
-let boardWidth = 360;
-let boardHeight = 640;
+let boardWidth = 640;
+let boardHeight = 360;
 let context;
 
 //bird
@@ -39,12 +39,15 @@ let gravity = 0.4;
 
 let gameOver = false;
 let score = 0;
+let retryBtn;
 
 window.onload = function() {
     board =document.getElementById("board");
     board.height = boardHeight;
     board.width = boardWidth;
     context = board.getContext("2d"); //used for drawing on boardd
+    retryBtn = document.getElementById("retry");
+    retryBtn.addEventListener("click", restartGame);
 
     //flappy slug
     //context.fillStyle = "green";
@@ -66,7 +69,7 @@ window.onload = function() {
     bottomPillerImg.src = ("./bottompillar.png");
 
     requestAnimationFrame(update);
-    setInterval(placePiller, 1500); // approx 1.5 s
+    setInterval(placePiller, 1900); // approx 1.5 s
     document.addEventListener("keydown", movebird);
 
 }
@@ -117,6 +120,7 @@ function update() {
 
     if (gameOver) {
         context.fillText("Game Over", 5, 90);
+        retryBtn.style.display = "block";
     }
 }
 
@@ -125,8 +129,9 @@ function placePiller() {
         return;
     }
      //shii so much mathhh
-    let randomPillerY = pillerY - pillerHeight/4 - Math.random()*(pillerHeight/2);
-    let openingSpace = board.height/4;
+    let openingSpace = board.height/3;
+    let topEdge = 60 + Math.random() * (board.height - openingSpace - 120);
+    let randomPillerY = topEdge - pillerHeight;
  
 
      
@@ -158,13 +163,6 @@ function movebird(e) {
         //jump
         velocityY = -6;
 
-        //reset the gamee
-        if (gameOver) {
-            bird.y = birdy;
-            pillerArray = [];
-            score = 0;
-            gameOver = false;
-        }
     }
 } 
 
@@ -174,3 +172,15 @@ function detectCollision(a, b){
            a.y < b.y + b.height &&
            a.y + a.height > b.y; 
 }
+
+//restart buttonn
+function restartGame() {
+if (gameOver) {
+        bird.y = birdy;
+        pillerArray = [];
+        score = 0;
+        gameOver = false;
+        retryBtn.style.display = "none";
+    }
+}
+    
