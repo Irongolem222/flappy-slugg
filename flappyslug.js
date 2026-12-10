@@ -72,6 +72,10 @@ window.onload = function() {
     setInterval(placePiller, 1900); // approx 1.5 s
     document.addEventListener("keydown", movebird);
 
+    //bg muzzic
+    bgm = document.getElementById("bgm");
+    bgm.volume = 0.4;
+
 }
 
 function update() {
@@ -159,6 +163,7 @@ function placePiller() {
 }
 
 function movebird(e) {
+    bgm.play();
     if (e.code == "Space" || e.code == "ArrowUp" || e.code == "KeyW") {
         //jump
         velocityY = -6;

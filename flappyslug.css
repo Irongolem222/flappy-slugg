@@ -27,11 +27,19 @@ p{
 h1 img {
     height: 220px;
     image-rendering: pixelated;
+    transition: transform 0.15s;
+}
+
+h1 img:hover {
+    transform: translateY(-5px);
 }
 
 #game-wrap {
     position: relative;
     display: inline-block;
+    padding: 24px;
+    background-image: url("./border.png");
+    background-repeat: no-repeat;
 }
 
 #retry {
