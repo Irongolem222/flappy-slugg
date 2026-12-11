@@ -10,6 +10,23 @@ body {
 
 }
 
+@font-face {
+    font-family: 'MyFont';
+    src: url(My-handwriting.ttf);
+}
+
+#watermark {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    color: aliceblue;
+    opacity: 0.8;
+    text-shadow: 2px 2px 0 #0b2e29;
+    pointer-events: none;
+    font-family: 'MyFont', monospace;
+    font-size: 16px;
+}
+
 #board {
    /* background-color: skyblue;*/
    background-image: url("./bg gg.png");
