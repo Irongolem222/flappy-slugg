@@ -177,6 +177,12 @@ function startGame() {
 
 function movebird(e) {
     if (!gameStarted) return;
+
+    if (e.key === "Shift" && gameOver){
+        restartGame();
+        return;
+    }
+
     if (e.code == "Space" || e.code == "ArrowUp" || e.code == "KeyW") {
         //jump
         velocityY = -6;
