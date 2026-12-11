@@ -38,8 +38,11 @@ let velocityY = 0; //bird jump speeed
 let gravity = 0.4;
 
 let gameOver = false;
+let gameStarted = false;
 let score = 0;
 let retryBtn;
+let startBtn;
+let bgm;
 
 window.onload = function() {
     board =document.getElementById("board");
@@ -48,6 +51,8 @@ window.onload = function() {
     context = board.getContext("2d"); //used for drawing on boardd
     retryBtn = document.getElementById("retry");
     retryBtn.addEventListener("click", restartGame);
+    startBtn = document.getElementById("start");
+    startBtn.addEventListener("click", startGame);
 
     //flappy slug
     //context.fillStyle = "green";
@@ -69,7 +74,6 @@ window.onload = function() {
     bottomPillerImg.src = ("./bottompillar.png");
 
     requestAnimationFrame(update);
-    setInterval(placePiller, 1900); // approx 1.5 s
     document.addEventListener("keydown", movebird);
 
     //bg muzzic
@@ -83,6 +87,7 @@ function update() {
     if (gameOver){
         return;
     }
+    if (!gameStarted) return;
     context.clearRect(0, 0, board.width, board.height);
 
     //bird
@@ -126,6 +131,7 @@ function update() {
         context.fillText("Game Over", 5, 90);
         retryBtn.style.display = "block";
     }
+
 }
 
 function placePiller() {
@@ -162,8 +168,15 @@ function placePiller() {
     pillerArray.push(bottomPiller);
 }
 
-function movebird(e) {
+function startGame() {
+    gameStarted = true;
+    startBtn.style.display = "none";
+    setInterval(placePiller, 1900);
     bgm.play();
+}
+
+function movebird(e) {
+    if (!gameStarted) return;
     if (e.code == "Space" || e.code == "ArrowUp" || e.code == "KeyW") {
         //jump
         velocityY = -6;
@@ -182,6 +195,7 @@ function detectCollision(a, b){
 function restartGame() {
 if (gameOver) {
         bird.y = birdy;
+        velocityY = 0;
         pillerArray = [];
         score = 0;
         gameOver = false;

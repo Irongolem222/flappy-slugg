@@ -42,10 +42,13 @@ h1 img:hover {
     background-repeat: no-repeat;
 }
 
-#retry {
-    display: none;
+#retry , #start{
     position:absolute;
     left: 50%;
     top: 65%;
     transform: translate(-50%, -50%);
+}
+
+#retry {
+    display:none;
 }
