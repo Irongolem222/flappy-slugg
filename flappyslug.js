@@ -42,7 +42,7 @@ let bgm;
 let endVideo;
 let pillerInterval;
 
-const endScore = 5;
+const endScore = 10;
 let ending = false;
 
 window.onload = function () {
