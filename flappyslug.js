@@ -1,40 +1,36 @@
-
-//board
+// board
 let board;
 let boardWidth = 640;
 let boardHeight = 360;
 let context;
 
-//bird
+// bird
 let birdWidth = 34;
 let birdHeight = 24;
-let birdX = boardWidth/8;
-let birdy = boardHeight/2;
+let birdX = boardWidth / 8;
+let birdy = boardHeight / 2;
 let birdImg;
 
-
 let bird = {
-    x : birdX,
-    y : birdy,
-    width : birdWidth,
-    height : birdHeight,
-}
+    x: birdX,
+    y: birdy,
+    width: birdWidth,
+    height: birdHeight,
+};
 
-//pillers
+// pillers
 let pillerArray = [];
 let pillerWidth = 64;
 let pillerHeight = 512;
 let pillerX = boardWidth;
 let pillerY = 0;
 
-let topPiller;
-let bottomPiller;
+let topPillerImg;
+let bottomPillerImg;
 
-
-
-//phhysiczz
-let velocityX = -2; //pipe moving leftttt <-
-let velocityY = 0; //bird jump speeed
+// physicz
+let velocityX = -2;
+let velocityY = 0;
 let gravity = 0.4;
 
 let gameOver = false;
@@ -43,71 +39,75 @@ let score = 0;
 let retryBtn;
 let startBtn;
 let bgm;
+let endVideo;
+let pillerInterval;
 
-window.onload = function() {
-    board =document.getElementById("board");
+const endScore = 5;
+let ending = false;
+
+window.onload = function () {
+    board = document.getElementById("board");
     board.height = boardHeight;
     board.width = boardWidth;
-    context = board.getContext("2d"); //used for drawing on boardd
+    context = board.getContext("2d");
+
     retryBtn = document.getElementById("retry");
     retryBtn.addEventListener("click", restartGame);
+
     startBtn = document.getElementById("start");
     startBtn.addEventListener("click", startGame);
 
-    //flappy slug
-    //context.fillStyle = "green";
-    //context.fillRect(bird.x, bird.y, bird.width, bird.height);
-
-    //loadd images   
-
-    //img of tha bird
+    // load images
     birdImg = new Image();
-    birdImg.src = ("./flappyyy shi ref gng.png");
-    birdImg.onload = function() {
+    birdImg.src = "./flappyyy shi ref gng.png";
+    birdImg.onload = function () {
         context.drawImage(birdImg, bird.x, bird.y, bird.width, bird.height);
-        
-    }
+    };
 
     topPillerImg = new Image();
-    topPillerImg.src = ("./toppillar.png");
+    topPillerImg.src = "./toppillar.png";
+
     bottomPillerImg = new Image();
-    bottomPillerImg.src = ("./bottompillar.png");
+    bottomPillerImg.src = "./bottompillar.png";
 
     requestAnimationFrame(update);
     document.addEventListener("keydown", movebird);
 
-    //bg muzzic
+    // bg music
     bgm = document.getElementById("bgm");
     bgm.volume = 0.4;
 
-}
+    // endscene
+    endVideo = document.getElementById("ending-video");
+    endVideo.addEventListener("ended", finishEnding);
+};
 
 function update() {
     requestAnimationFrame(update);
-    if (gameOver){
+    if (gameOver) {
         return;
     }
     if (!gameStarted) return;
+
     context.clearRect(0, 0, board.width, board.height);
 
-    //bird
+    // bird
     velocityY += gravity;
-    //bird.y += velocityY;
-    bird.y = Math.max(bird.y + velocityY, 0); //why u going up??? stay downnn kiddoo!
+    bird.y = Math.max(bird.y + velocityY, 0);
     context.drawImage(birdImg, bird.x, bird.y, bird.width, bird.height);
 
     if (bird.y > board.height) {
         gameOver = true;
     }
 
-    //pillers
+    // pillers
     for (let i = 0; i < pillerArray.length; i++) {
         let piller = pillerArray[i];
         piller.x += velocityX;
         context.drawImage(piller.img, piller.x, piller.y, piller.width, piller.height);
 
         if (!piller.passed && bird.x > piller.x + piller.width) {
-            score += 0.5; // god there are 2 pillerrss soo half the score
+            score += 0.5;
             piller.passed = true;
         }
 
@@ -115,97 +115,120 @@ function update() {
             gameOver = true;
         }
     }
-    //pillers gather and make mess
-    while (pillerArray.length > 0 && pillerArray[0].x < -pillerWidth ) {
-        pillerArray.shift(); //removesss wastes pillers so htey dont gather and make a mess
 
+    while (pillerArray.length > 0 && pillerArray[0].x < -pillerWidth) {
+        pillerArray.shift();
     }
 
-
-    //score
+    // score
     context.fillStyle = "white";
     context.font = "45px sans-serif";
     context.fillText(score, 5, 45);
 
-    if (gameOver) {
-        context.fillText("Game Over", 5, 90);
-        retryBtn.style.display = "block";
+    if (score >= endScore && !gameOver) {
+        startEnding();
+        return;
     }
 
+    if (gameOver) {
+        context.fillText("Game Over", 5, 90);
+        retryBtn.textContent = "RETRY";
+        retryBtn.style.display = "block";
+    }
 }
 
 function placePiller() {
-    if( gameOver){
+    if (gameOver) {
         return;
     }
-     //shii so much mathhh
-    let openingSpace = board.height/3;
+
+    let openingSpace = board.height / 3;
     let topEdge = 60 + Math.random() * (board.height - openingSpace - 120);
     let randomPillerY = topEdge - pillerHeight;
- 
 
-     
     let topPiller = {
-        img : topPillerImg,
-        x :pillerX,
-        y : randomPillerY,
-        width : pillerWidth,
-        height : pillerHeight,
-        passed :false
-    }
-
+        img: topPillerImg,
+        x: pillerX,
+        y: randomPillerY,
+        width: pillerWidth,
+        height: pillerHeight,
+        passed: false,
+    };
     pillerArray.push(topPiller);
 
     let bottomPiller = {
-        img : bottomPillerImg,
+        img: bottomPillerImg,
         x: pillerX,
         y: randomPillerY + pillerHeight + openingSpace,
-        width : pillerWidth,
-        height : pillerHeight,
-        passed : false
-
-    }
+        width: pillerWidth,
+        height: pillerHeight,
+        passed: false,
+    };
     pillerArray.push(bottomPiller);
 }
 
 function startGame() {
+    if (gameStarted) return;
     gameStarted = true;
     startBtn.style.display = "none";
-    setInterval(placePiller, 1900);
+    pillerInterval = setInterval(placePiller, 1900);
     bgm.play();
 }
 
 function movebird(e) {
     if (!gameStarted) return;
 
-    if (e.key === "Shift" && gameOver){
+    if (e.key === "Shift" && gameOver && !ending) {
         restartGame();
         return;
     }
 
     if (e.code == "Space" || e.code == "ArrowUp" || e.code == "KeyW") {
-        //jump
+        e.preventDefault(); // stops spacebar from accidentally clicking focused buttons
         velocityY = -6;
-
     }
-} 
-
-function detectCollision(a, b){
-    return a.x < b.x + b.width &&
-           a.x + a.width > b.x &&
-           a.y < b.y + b.height &&
-           a.y + a.height > b.y; 
 }
 
-//restart buttonn
+function detectCollision(a, b) {
+    return (
+        a.x < b.x + b.width &&
+        a.x + a.width > b.x &&
+        a.y < b.y + b.height &&
+        a.y + a.height > b.y
+    );
+}
+
 function restartGame() {
-if (gameOver) {
+    if (gameOver && !ending) {
         bird.y = birdy;
         velocityY = 0;
         pillerArray = [];
         score = 0;
         gameOver = false;
+        ending = false;
+
+        endVideo.pause();
+        endVideo.currentTime = 0;
+        endVideo.style.display = "none";
+
+        retryBtn.textContent = "RETRY";
         retryBtn.style.display = "none";
     }
 }
-    
+
+function startEnding() {
+    gameOver = true;
+    ending = true;
+    endVideo.currentTime = 0;
+    endVideo.style.display = "block";
+    endVideo.play().catch((err) => {
+        console.error("Video failed to play:", err);
+        finishEnding();
+    });
+}
+
+function finishEnding() {
+    ending = false;
+    retryBtn.textContent = "YOU WINnn!!!";
+    retryBtn.style.display = "block";
+}

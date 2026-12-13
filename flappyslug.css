@@ -5,9 +5,8 @@ body {
     background-position: center top;
     background-repeat: no-repeat;
     image-rendering: pixelated;
-    text-align:center;
-    margin:0;
-
+    text-align: center;
+    margin: 0;
 }
 
 @font-face {
@@ -28,19 +27,19 @@ body {
 }
 
 #board {
-   /* background-color: skyblue;*/
-   background-image: url("./bg gg.png");
-    
+    background-image: url("./bg gg.png");
 }
+
 h1 {
-    font-size:110px;
+    font-size: 110px;
     margin: 20px 0 5px;
 }
 
-p{
+p {
     font-size: 16px;
     margin: 0 0 20px;
 }
+
 h1 img {
     height: 220px;
     image-rendering: pixelated;
@@ -59,13 +58,25 @@ h1 img:hover {
     background-repeat: no-repeat;
 }
 
-#retry , #start{
-    position:absolute;
+#retry, #start {
+    position: absolute;
     left: 50%;
     top: 65%;
     transform: translate(-50%, -50%);
+    z-index: 10;
 }
 
 #retry {
-    display:none;
+    display: none;
+}
+
+#ending-video {
+    display: none;
+    position: absolute;
+    left: 24px;
+    top: 24px;
+    width: 640px;
+    height: 360px;
+    background: #000;
+    z-index: 5;
 }
